@@ -1,3 +1,4 @@
+import { ResetOnNavigate } from "@/components/admin/ResetOnNavigate";
 import { WorkForm } from "@/components/admin/WorkForm";
 import { adminListMenu, adminListWorks } from "@/lib/admin-queries";
 import { PageHeader } from "../../PageHeader";
@@ -11,7 +12,9 @@ export default async function NewWorkPage() {
   return (
     <>
       <PageHeader title="새 작업물" back={{ href: "/admin/works", label: "작업물 목록" }} />
-      <WorkForm menu={menu} toolSuggestions={toolSuggestions} />
+      <ResetOnNavigate>
+        <WorkForm menu={menu} toolSuggestions={toolSuggestions} />
+      </ResetOnNavigate>
     </>
   );
 }

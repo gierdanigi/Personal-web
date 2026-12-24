@@ -1,3 +1,4 @@
+import { ResetOnNavigate } from "@/components/admin/ResetOnNavigate";
 import { ProjectForm } from "@/components/admin/ProjectForm";
 import { adminListProjects } from "@/lib/admin-queries";
 import { PageHeader } from "../../PageHeader";
@@ -11,7 +12,9 @@ export default async function NewProjectPage() {
   return (
     <>
       <PageHeader title="새 프로젝트" back={{ href: "/admin/projects", label: "프로젝트 목록" }} />
-      <ProjectForm techSuggestions={techSuggestions} />
+      <ResetOnNavigate>
+        <ProjectForm techSuggestions={techSuggestions} />
+      </ResetOnNavigate>
     </>
   );
 }

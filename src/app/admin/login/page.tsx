@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { ResetOnNavigate } from "@/components/admin/ResetOnNavigate";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = {
@@ -14,7 +15,9 @@ export default function LoginPage() {
         <h1 className="text-xl font-bold">관리자 로그인</h1>
         <p className="mt-1 text-sm text-muted">사이트 주인만 로그인할 수 있어요.</p>
         <Suspense>
-          <LoginForm />
+          <ResetOnNavigate>
+            <LoginForm />
+          </ResetOnNavigate>
         </Suspense>
       </div>
     </main>
