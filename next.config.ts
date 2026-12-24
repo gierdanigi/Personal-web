@@ -7,6 +7,10 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  cacheLife: {
+    // 공개 콘텐츠: 하루마다 백그라운드 갱신. DB가 멈춰 갱신에 실패해도 마지막 페이지를 계속 보여주도록 만료는 1년
+    content: { stale: 300, revalidate: 60 * 60 * 24, expire: 60 * 60 * 24 * 365 },
+  },
   turbopack: {
     rules: {
       "*.css": {

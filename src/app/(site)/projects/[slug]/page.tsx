@@ -7,8 +7,15 @@ import { SiGithub } from "react-icons/si";
 import { Markdown } from "@/components/Markdown";
 import { Reveal } from "@/components/site/Reveal";
 import { Gallery } from "@/components/site/Gallery";
-import { getProjectBySlug } from "@/lib/queries";
+import { getPublicProjects, getProjectBySlug } from "@/lib/queries";
 import { formatPeriod, plainExcerpt } from "@/lib/utils";
+
+/** 공개 프로젝트 상세를 빌드 때 미리 생성. 이후 추가된 항목은 첫 방문 때 생성됨 */
+export async function generateStaticParams() {
+  const items = await getPublicProjects();
+  // cacheComponents에서는 빈 배열이면 빌드 에러 → 없는 slug 하나를 넣어 둠 (404로 처리됨)
+  return items.length > 0 ? items.map(({ slug }) => ({ slug })) : [{ slug: "__placeholder__" }];
+}
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;

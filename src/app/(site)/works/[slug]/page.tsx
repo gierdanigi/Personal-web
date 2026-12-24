@@ -8,8 +8,15 @@ import { Markdown } from "@/components/Markdown";
 import { Reveal } from "@/components/site/Reveal";
 import { workThumbnail } from "@/components/site/Cards";
 import { YouTubeEmbed } from "@/components/site/YouTubeEmbed";
-import { getWorkBySlug } from "@/lib/queries";
+import { getPublicWorks, getWorkBySlug } from "@/lib/queries";
 import { formatDate, getYouTubeId, plainExcerpt } from "@/lib/utils";
+
+/** 공개 작업물 상세를 빌드 때 미리 생성. 이후 추가된 항목은 첫 방문 때 생성됨 */
+export async function generateStaticParams() {
+  const items = await getPublicWorks();
+  // cacheComponents에서는 빈 배열이면 빌드 에러 → 없는 slug 하나를 넣어 둠 (404로 처리됨)
+  return items.length > 0 ? items.map(({ slug }) => ({ slug })) : [{ slug: "__placeholder__" }];
+}
 
 export async function generateMetadata({ params }: PageProps<"/works/[slug]">): Promise<Metadata> {
   const { slug } = await params;

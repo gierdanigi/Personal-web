@@ -18,7 +18,7 @@ const WORK_SELECT = "*, menu:commission_menu(id, name)";
 
 export async function getProfile(): Promise<Profile> {
   "use cache";
-  cacheLife("days");
+  cacheLife("content");
   cacheTag("profile");
 
   const supabase = createPublicClient();
@@ -30,7 +30,7 @@ export async function getProfile(): Promise<Profile> {
 
 export async function getPublicProjects(): Promise<Project[]> {
   "use cache";
-  cacheLife("days");
+  cacheLife("content");
   cacheTag("projects");
 
   const supabase = createPublicClient();
@@ -47,7 +47,7 @@ export async function getPublicProjects(): Promise<Project[]> {
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
   "use cache";
-  cacheLife("days");
+  cacheLife("content");
   cacheTag("projects");
 
   const projects = await getPublicProjects();
@@ -56,7 +56,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
 
 export async function getPublicWorks(): Promise<WorkWithMenu[]> {
   "use cache";
-  cacheLife("days");
+  cacheLife("content");
   cacheTag("works", "menu");
 
   const supabase = createPublicClient();
@@ -74,7 +74,7 @@ export async function getPublicWorks(): Promise<WorkWithMenu[]> {
 
 export async function getWorkBySlug(slug: string): Promise<WorkWithMenu | null> {
   "use cache";
-  cacheLife("days");
+  cacheLife("content");
   cacheTag("works", "menu");
 
   const works = await getPublicWorks();
@@ -83,7 +83,7 @@ export async function getWorkBySlug(slug: string): Promise<WorkWithMenu | null> 
 
 export async function getCommissionMenu(): Promise<CommissionMenu[]> {
   "use cache";
-  cacheLife("days");
+  cacheLife("content");
   cacheTag("menu");
 
   const supabase = createPublicClient();
