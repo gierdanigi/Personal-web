@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -74,6 +75,9 @@ export function LoginForm() {
         {pending && <Loader2 className="size-4 animate-spin" />}
         로그인
       </button>
+      <Link href="/admin/login/reset" className="block text-center text-sm text-muted hover:text-foreground">
+        비밀번호를 잊었어요
+      </Link>
     </form>
   );
 }

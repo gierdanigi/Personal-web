@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ExternalLink, FolderGit2, Film, LayoutDashboard, ListChecks, LogOut, UserRound } from "lucide-react";
+import { ExternalLink, FolderGit2, Film, KeyRound, LayoutDashboard, ListChecks, LogOut, UserRound } from "lucide-react";
 import { signOut } from "@/actions/auth";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,7 @@ const NAV = [
   { href: "/admin/projects", label: "프로젝트", icon: FolderGit2 },
   { href: "/admin/works", label: "작업물", icon: Film },
   { href: "/admin/commission", label: "작업물 분류", icon: ListChecks },
+  { href: "/admin/account", label: "비밀번호", icon: KeyRound },
 ];
 
 export function AdminNav({ email }: { email: string }) {

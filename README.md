@@ -68,6 +68,7 @@ insert into public.admins (email) values ('new@example.com');
    - 관리자 이메일 · 비밀번호 입력, `Auto Confirm User` 체크
 3. **Authentication → URL Configuration**
    - `Site URL`을 배포 주소(예: `https://your-site.vercel.app`)로 설정
+   - `Redirect URLs`에 `https://your-site.vercel.app/admin/login/reset` 추가 ← 비밀번호 재설정 메일용
 
 ### 1-4. API 키 확인
 **Project Settings → API Keys**에서 `Project URL`과 **publishable key**(`sb_publishable_...`)를 복사해요.
@@ -85,6 +86,7 @@ insert into public.admins (email) values ('new@example.com');
 | `NEXT_PUBLIC_SUPABASE_URL` | ✅ | Supabase Project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | ✅ | publishable key (또는 `NEXT_PUBLIC_SUPABASE_ANON_KEY`) |
 | `ADMIN_EMAIL` | ✅ | 관리자 이메일. `admins` 테이블과 같아야 해요 |
+| `CRON_SECRET` | ✅ (배포) | `/api/keepalive` 보호용 랜덤 문자열 (16자 이상). Vercel Cron이 자동으로 보내요 |
 | `NEXT_PUBLIC_SITE_URL` | 권장 | 사이트 주소. OG 이미지 · sitemap에 쓰여요. Vercel에서는 비우면 프로덕션 도메인을 자동으로 써요 |
 
 ---
@@ -136,6 +138,13 @@ npm run build && npm start
 | 작업물 | 영상 작업물. 분류 연결, 유튜브 링크(썸네일 자동), 공개 / 메인 노출 토글, 순서 변경. 개발 결과물은 프로젝트에 등록 |
 | 작업물 분류 | 작업물 필터 · 카드에 쓰이는 분류(컷편집, 가사 PV 등) 추가 · 수정 · 삭제, 순서 변경 |
 
+- **비밀번호 변경**: 관리자 → 비밀번호. 잊었으면 로그인 화면의 '비밀번호를 잊었어요'로 메일을 받아요 (요청한 브라우저에서 링크 열기).
+  - Supabase 기본 메일은 **Supabase 조직 멤버의 이메일로만**, 시간당 2통까지 가요. 메일이 안 오면 SQL Editor에서 직접 바꿔요:
+    ```sql
+    update auth.users
+    set encrypted_password = extensions.crypt('새비밀번호', extensions.gen_salt('bf'))
+    where email = '관리자이메일';
+    ```
 - **문의 버튼**: 프로필 링크에 `오픈채팅` · `디스코드`를 추가하면 홈 맨 아래 문의 영역에 자동으로 표시돼요. 디스코드에 URL이 아닌 아이디를 적으면 클릭 시 복사돼요.
 - **slug**: 주소에 쓰이는 영문 이름(`/projects/my-project`). 영문 소문자 · 숫자 · 하이픈만 가능해요. 영문 제목이면 자동으로 추천돼요.
 - **공개**: 새로 만든 항목은 기본으로 공개예요. 공개 토글이 꺼진 항목은 사이트 어디에도 안 보여요.
@@ -150,6 +159,16 @@ npm run build && npm start
 공개 페이지는 `'use cache'` + `cacheTag`로 정적으로 캐시되고 (`profile` · `projects` · `works` · `menu` 태그),
 관리자가 저장하면 Server Action에서 `updateTag()`로 해당 태그만 무효화해요. 다음 방문부터 새 내용이 보여요.
 혹시 모를 경우에 대비해 캐시는 하루마다 자동으로도 갱신돼요.
+
+### DB가 멈춰도 페이지 유지
+- 프로젝트 · 작업물 상세는 `generateStaticParams`로 빌드 때 미리 만들어요.
+- 갱신에 실패하면 마지막으로 만든 페이지를 계속 보여줘요 (`next.config.ts`의 `content` 캐시, 만료 1년).
+- 단, 저장 직후 아무도 방문하지 않은 상태에서 DB가 멈추면 그 페이지는 안 떠요. Supabase Storage의 이미지도 같이 안 보일 수 있어요.
+- DB가 멈춘 상태에서는 빌드가 실패해요 (기존 배포는 그대로 유지).
+
+### Supabase 자동 정지 방지
+`vercel.json`의 cron이 하루 1회(한국 시간 새벽 3시대) `/api/keepalive`를 호출해 테이블 4개를 1행씩 조회해요.
+`CRON_SECRET`이 없거나 다르면 401, DB 조회에 실패하면 500이에요. 이미 멈춘 프로젝트를 되살리지는 못해요.
 
 ### 보안
 - **DB (RLS)**: 공개 읽기는 `is_public = true`인 프로젝트 · 작업물만, 프로필 · 커미션 메뉴는 전체 공개. 쓰기는 `is_admin()`(= `admins` 테이블 이메일)만.
