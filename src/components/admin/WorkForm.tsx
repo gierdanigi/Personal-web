@@ -155,7 +155,13 @@ export function WorkForm({
             onChange={(e) => set("demo_url", e.target.value || null)}
           />
         </Field>
-        <Field label="썸네일" hint={autoThumb && !v.thumbnail_url ? "비워 두면 유튜브 썸네일을 자동으로 써요." : undefined}>
+        <Field label="썸네일" hint={
+            v.thumbnail_url
+              ? undefined
+              : autoThumb
+                ? "비워 두면 유튜브 썸네일을 자동으로 써요."
+                : "비워 두면 카드에 기본 이미지가 나와요."
+          }>
           <SingleImageField
             url={v.thumbnail_url ?? (autoThumb && !v.thumbnail_url ? autoThumb : null)}
             folder="works"

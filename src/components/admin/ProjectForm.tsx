@@ -155,7 +155,7 @@ export function ProjectForm({ project, techSuggestions }: { project?: Project; t
         <MarkdownEditor value={v.description} onChange={(x) => set("description", x)} rows={22} />
       </Section>
 
-      <Section title="이미지" description="첫 번째 이미지가 카드 썸네일과 대표 이미지로 쓰여요.">
+      <Section title="이미지" description="첫 번째 이미지가 카드 썸네일과 대표 이미지로 쓰여요. 없으면 카드에 기본 이미지가 나와요.">
         <MultiImageField images={v.images} folder="projects" onChange={(x) => set("images", x)} />
       </Section>
 

@@ -3,6 +3,7 @@
 import { useOptimistic, useState, useTransition } from "react";
 import Link from "next/link";
 import { Pencil, Star } from "lucide-react";
+import defaultThumbnail from "@/assets/default-thumbnail.jpg";
 import type { ActionResult } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Toggle } from "./fields";
@@ -72,10 +73,12 @@ export function ItemList({
           <div className={cn("card flex items-center gap-3 p-3", !item.is_public && "bg-soft/40")}>
             {handle}
             <div className="relative aspect-video w-20 shrink-0 overflow-hidden rounded-lg bg-soft sm:w-28">
-              {item.thumbnail && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.thumbnail} alt="" className="absolute inset-0 size-full object-cover" />
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.thumbnail ?? defaultThumbnail.src}
+                alt=""
+                className="absolute inset-0 size-full object-cover"
+              />
             </div>
             <Link href={`${base}/${item.id}`} className="min-w-0 flex-1">
               <p className="flex items-center gap-1.5 truncate font-semibold">
